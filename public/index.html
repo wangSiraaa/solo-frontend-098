@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>林场火警登记 · 单机版</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="modulepreload" href="/app.js" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🔥</span>
+      <div>
+        <h1>林场火警登记</h1>
+        <p class="sub">深山护林队 · 双页离线协作</p>
+      </div>
+    </div>
+    <div class="net">
+      <label class="net-toggle">
+        <input type="checkbox" id="net-sim" />
+        <span>模拟断网</span>
+      </label>
+      <span id="net-badge" class="badge badge--online">在线</span>
+      <span id="device-badge" class="badge badge--muted">页面 —</span>
+      <button id="btn-toggle-dispatch" class="btn btn--small btn--ghost" type="button">装备配发</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏：仅当日林班火警总表 -->
+    <section class="panel" id="summary-panel">
+      <div class="panel-head">
+        <h2>当日林班火警总表</h2>
+        <span class="day" id="summary-day">—</span>
+      </div>
+      <table class="grid" id="summary-table">
+        <thead>
+          <tr>
+            <th>林班代码</th>
+            <th>名称</th>
+            <th>过火面积(亩)</th>
+            <th>火险级别</th>
+            <th>更新于</th>
+          </tr>
+        </thead>
+        <tbody id="summary-body">
+          <tr><td colspan="5" class="empty">加载中…</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-note" id="summary-foot"></p>
+    </section>
+
+    <!-- 离线草稿栏：默认展开才懒加载归并模块 -->
+    <section class="panel" id="drafts-panel">
+      <details id="drafts-details">
+        <summary>
+          <span>离线草稿栏</span>
+          <span class="pending-pill" id="pending-pill" hidden>待传 0</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="drafts-body">
+          <div class="toolbar">
+            <label>本次火警标识
+              <input id="incident-id" class="mono" value="FIRE-LC101-0001" />
+            </label>
+            <button id="btn-flush" class="btn btn--primary" type="button">立即重连重传</button>
+            <span id="sync-status" class="sync-status">归并模块未加载</span>
+          </div>
+          <div id="merge-root" class="merge-root">
+            <p class="empty">展开后按需加载归并模块…</p>
+          </div>
+          <div id="legacy-root" class="legacy-root"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 装备配发（默认隐藏，定版或显式加载后出现） -->
+    <section class="panel" id="dispatch-panel" hidden>
+      <div class="panel-head">
+        <h2>扑火装备配发</h2>
+        <span class="badge badge--muted" id="dispatch-badge">待定版</span>
+      </div>
+      <div id="dispatch-root" class="dispatch-root">
+        <p class="empty" id="dispatch-hint">配发模块按需加载。定版后自动展开，或点此
+          <button class="btn btn--small" type="button" id="btn-load-dispatch">加载配发面板</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

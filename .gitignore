@@ -1,0 +1,8 @@
+node_modules/
+.browsers/
+.npm-cache/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+tsconfig.tsbuildinfo

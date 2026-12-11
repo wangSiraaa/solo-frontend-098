@@ -1,0 +1,19 @@
+{
+  "name": "forest-fire-offline-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "偏远林场双标签离线报火警：断网留存、重连单笔入库、因果归并，以及扑火装备配发服务",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/",
+    "test:server": "node --test tests/server.test.js",
+    "test:e2e": "node tests/e2e.runner.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
